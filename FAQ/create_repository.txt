@@ -1,0 +1,100 @@
+Инструкция по созданию репозитория на GitHub
+1. Создание репозитория
+Зайдите на https://github.com/ и авторизуйтесь.
+Нажмите на кнопку «+» в правом верхнем углу → выберите New repository.
+Заполните поле Repository name* (укажите латинское название, без пробелов).
+(Опционально) добавьте описание в поле Description.
+Выберите видимость: Public (публичный) или Private (приватный).
+Не ставьте галочки на «Add a README file», «Add .gitignore», «Choose a license» — мы добавим их вручную через консоль.
+Нажмите Create repository.
+
+
+2. Инициализация репозитория локально
+Откройте терминал (Git Bash / PowerShell / Terminal) в папке будущего проекта и выполните команды по очереди:
+# Создать файл README.md с заголовком проекта
+echo "# Название проекта" >> README.md
+
+# Инициализировать локальный git-репозиторий
+git init
+
+# Добавить README в индекс
+git add README.md
+
+# Сделать первый коммит
+git commit -m "first commit"
+
+# Переименовать основную ветку в main
+git branch -M main
+
+# Подключить удаленный репозиторий (замените Login и RepositoryName)
+git remote add origin https://github.com/Login/RepositoryName.git
+
+# Отправить изменения на GitHub
+git push -u origin main
+
+!!! Важно: символ # перед названием в README.md обязателен — это делает строку заголовком в Markdown.
+Если при git push запрашивает логин/пароль — в качестве пароля используйте Personal Access Token (см. шаг 4),
+обычный пароль GitHub больше не принимает.
+
+
+3. Создание ветки gh-pages
+Ветка gh-pages используется для публикации статического сайта через GitHub Pages.
+
+Перейдите по ссылке:
+https://github.com/Login/RepositoryName/branches
+Нажмите New branch.
+Укажите имя ветки: gh-pages.
+Нажмите Create new branch.
+
+! Альтернатива через консоль:
+git checkout -b gh-pages
+git push -u origin gh-pages
+
+
+4. Создание Personal Access Token (PAT)
+Токен нужен для аутентификации при push и для работы GitHub Actions.
+
+Профиль → Settings.
+В левом меню внизу: Developer settings.
+Personal access tokens → Tokens (classic).
+Generate new token → Generate new token (classic).
+
+Настройки:
+Note — понятное название токена (например, my-project-token).
+Expiration — срок действия (30 / 60 / 90 дней или Custom).
+
+Select scopes — отметьте галочками:
+- repo (полный доступ к репозиториям)
+- workflow (для GitHub Actions)
+- write:packages, delete:packages (если планируете работать с пакетами)
+Нажмите Generate token.
+
+Скопируйте токен сразу — после закрытия страницы он больше не отобразится. Сохраните его в надежном месте.
+
+
+5. Добавление токена в Secrets репозитория
+Секреты используются в GitHub Actions, чтобы не хранить токен в открытом виде в коде.
+
+Перейдите в репозиторий → Settings.
+В левом меню: Secrets and variables → Actions.
+Нажмите New repository secret.
+
+Заполните:
+Name* — имя секрета (например, GH_TOKEN или ACCESS_TOKEN).
+Secret — вставьте скопированный ранее токен.
+Нажмите Add secret.
+
+!!! Важно: имя секрета должно совпадать с тем, что используется в workflow-файле, например:
+env:
+  GH_TOKEN: ${{ secrets.GH_TOKEN }}
+
+
+6. (Опционально) Настройка GitHub Pages
+Чтобы сайт стал доступен по ссылке https://Login.github.io/RepositoryName/:
+
+Settings → Pages.
+В разделе Source выберите:
+Deploy from a branch → ветка gh-pages, папка / (root).
+Нажмите Save.
+
+Через 1–2 минуты сайт будет доступен по указанному адресу.

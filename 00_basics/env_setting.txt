@@ -98,3 +98,4 @@ python3.12 -m venv venv312
 
 # Проверить версию Python в venv:
 python --version
+py -V
