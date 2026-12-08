@@ -10,8 +10,7 @@ from copy import copy, deepcopy
 # ============================================
 
 # append() — добавление в конец (ИЗМЕНЯЕТ список)
-fruits = ['apple', 'banana', 'cherry']
-fruits.append('watermelon')
+fruits = ['apple', 'banana', 'cherry', 'watermelon']
 print(fruits)  # ['apple', 'banana', 'cherry', 'watermelon']
 
 # insert() — вставка по индексу (ИЗМЕНЯЕТ список)
